@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Design tokens. Tailwind turns each one into classes,
+   e.g. --color-void -> bg-void, --font-display -> font-display */
+@theme {
+  --color-void: #070714;      /* deep-space background */
+  --color-starlight: #ecebf7; /* main text */
+  --color-dust: #8f8cab;      /* quiet text */
+  --color-aurora: #a78bfa;    /* violet accent */
+  --color-comet: #67e8f9;     /* cyan accent */
+  --color-done: #34d399;      /* finished todos */
+  --color-ember: #fb7185;     /* errors and delete */
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-void);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--color-starlight);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clear keyboard focus on every button and input */
+:focus-visible {
+  outline: 2px solid var(--color-aurora);
+  outline-offset: 2px;
+}
+
+/* Loading placeholder: a soft light sweeps across it */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.04) 25%,
+    rgb(255 255 255 / 0.1) 50%,
+    rgb(255 255 255 / 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+}
